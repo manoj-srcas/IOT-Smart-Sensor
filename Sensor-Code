@@ -1,0 +1,149 @@
+DHTT11
+#include <DHT.h>
+#include <LiquidCrystal.h>
+ 
+#define DHTPIN 2       // DHT11 data pin connected to digital pin 2
+#define DHTTYPE DHT11  // Sensor type
+ 
+DHT dht(DHTPIN, DHTTYPE);
+ 
+// LCD pin configuration: RS, E, D4, D5, D6, D7
+LiquidCrystal lcd(7, 8, 9, 10, 11, 12);
+ 
+void setup() {
+  lcd.begin(16, 2);         // Initialize 16x2 LCD
+  dht.begin();              // Initialize DHT sensor
+  lcd.print("Initializing...");
+  delay(2000);
+  lcd.clear();
+}
+ 
+void loop() {
+  float humidity = dht.readHumidity();
+  float temperature = dht.readTemperature(); // Celsius
+ 
+  if (isnan(humidity) || isnan(temperature)) {
+    lcd.setCursor(0, 0);
+    lcd.print("Sensor Error");
+    delay(2000);
+    return;
+  }
+ lcd.setCursor(0, 0);
+  lcd.print("Temp: ");
+  lcd.print(temperature);
+  lcd.print((char)223); // Degree symbol
+  lcd.print("C");
+ 
+  lcd.setCursor(0, 1);
+  lcd.print("Humidity: ");
+  lcd.print(humidity);
+  lcd.print("%");
+ 
+  delay(2000); // Update every 2 seconds
+}
+
+PH Sensor
+#include <LiquidCrystal.h>
+
+// LCD pin configuration: RS, E, D4, D5, D6, D7
+LiquidCrystal lcd(7, 8, 9, 10, 11, 12);
+
+const int pH_pin = A0;  // Analog pin connected to pH sensor
+
+void setup() {
+  lcd.begin(16, 2);
+  lcd.print("pH Sensor Ready");
+  delay(2000);
+  lcd.clear();
+}
+
+void loop() {
+  int sensorValue = analogRead(pH_pin);
+  
+  // Convert analog value to voltage (assuming 5V system)
+  float voltage = sensorValue * (5.0 / 1023.0);
+
+  // Convert voltage to pH (calibration required for accuracy)
+  float pH = 3.5 * voltage;  // Example formula, adjust based on calibration
+
+  lcd.setCursor(0, 0);
+  lcd.print("Voltage: ");
+  lcd.print(voltage, 2);
+  lcd.print(" V");
+
+  lcd.setCursor(0, 1);
+  lcd.print("pH Level: ");
+  lcd.print(pH, 2);
+
+  delay(2000);
+}
+TDS Sensor
+#include <LiquidCrystal.h>
+
+// LCD pin configuration: RS, E, D4, D5, D6, D7
+LiquidCrystal lcd(7, 8, 9, 10, 11, 12);
+
+const int TDS_PIN = A0;  // Analog pin connected to TDS sensor
+
+void setup() {
+  lcd.begin(16, 2);
+  lcd.print("TDS Sensor Ready");
+  delay(2000);
+  lcd.clear();
+}
+
+void loop() {
+  int analogValue = analogRead(TDS_PIN);
+
+  // Convert analog value to voltage (assuming 5V system)
+  float voltage = analogValue * (5.0 / 1023.0);
+
+  // Convert voltage to TDS (ppm) using a basic formula
+  float tdsValue = (133.42 * voltage * voltage * voltage
+                   - 255.86 * voltage * voltage
+                   + 857.39 * voltage) * 0.5;
+
+  lcd.setCursor(0, 0);
+  lcd.print("Voltage: ");
+  lcd.print(voltage, 2);
+  lcd.print(" V");
+
+  lcd.setCursor(0, 1);
+  lcd.print("TDS: ");
+  lcd.print(tdsValue, 0);
+  lcd.print(" ppm");
+
+  delay(2000);
+}
+ Soil Moisture Sensor
+#include <LiquidCrystal.h>
+
+// LCD pin configuration: RS, E, D4, D5, D6, D7
+LiquidCrystal lcd(7, 8, 9, 10, 11, 12);
+
+const int moisturePin = A0;  // Analog pin connected to soil moisture sensor
+
+void setup() {
+  lcd.begin(16, 2);
+  lcd.print("Soil Sensor Ready");
+  delay(2000);
+  lcd.clear();
+}
+
+void loop() {
+  int sensorValue = analogRead(moisturePin);
+
+  // Convert to percentage (assuming dry = 1023, wet = 0)
+  int moisturePercent = map(sensorValue, 1023, 0, 0, 100);
+
+  lcd.setCursor(0, 0);
+  lcd.print("Raw: ");
+  lcd.print(sensorValue);
+
+  lcd.setCursor(0, 1);
+  lcd.print("Moisture: ");
+  lcd.print(moisturePercent);
+  lcd.print("%");
+
+  delay(2000);
+}
